@@ -1,0 +1,238 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap%22);
+ 
+.calculator {
+  --body: #1f7a6d;
+  --body-dark: #17594f;
+  --screen: #ddefd9;
+  --ink: #14332c;
+  --ink-soft: #4d7468;
+  --key: #ffffff;
+  --accent: #ff8a3d;
+  --accent-dark: #c9621f;
+  --danger: #a12b2b;
+ 
+  max-width: 380px;
+  margin: 2rem auto;
+  padding: 1.25rem;
+  box-sizing: border-box;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--body);
+  border-radius: 28px;
+  box-shadow:
+    0 6px 0 var(--body-dark),
+    0 28px 40px -20px rgba(20, 51, 44, 0.55);
+}
+ 
+.calculator *,
+.calculator *::before,
+.calculator *::after {
+  box-sizing: border-box;
+}
+ 
+/* ---------- Écran ---------- */
+ 
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+  padding: 1rem 1.1rem 1.1rem;
+  color: var(--ink);
+  background: var(--screen);
+  border-radius: 16px;
+  box-shadow: inset 0 3px 8px rgba(20, 51, 44, 0.18);
+}
+ 
+.screen p {
+  margin: 0;
+}
+ 
+.screen__equation {
+  font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+ 
+.screen__idle {
+  margin-top: auto !important;
+  font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 3rem;
+  text-align: right;
+  color: var(--ink-soft);
+  opacity: 0.55;
+}
+ 
+.screen__error {
+  margin-top: auto !important;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--danger);
+}
+ 
+.screen__result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: auto;
+  animation: screen-in 0.25s ease-out;
+}
+ 
+.screen__delta {
+  font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  text-align: right;
+  color: var(--ink-soft);
+}
+ 
+.screen__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+ 
+.screen__row span {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+ 
+.screen__row strong {
+  font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 2.1rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+ 
+.screen__none {
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: right;
+}
+ 
+/* ---------- Touches ---------- */
+ 
+.calculator form {
+  margin-top: 1.1rem;
+}
+ 
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+ 
+.key {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.6rem 0.8rem 0.55rem;
+  background: var(--key);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 rgba(20, 51, 44, 0.25);
+  cursor: text;
+  transition: box-shadow 0.15s;
+}
+ 
+.key:focus-within {
+  box-shadow:
+    0 4px 0 rgba(20, 51, 44, 0.25),
+    0 0 0 3px var(--accent);
+}
+ 
+.key__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--body);
+}
+ 
+.calculator input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.4rem;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  outline: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+ 
+.calculator input::-webkit-outer-spin-button,
+.calculator input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+ 
+.calculator input::placeholder {
+  color: #b5c9c2;
+}
+ 
+/* ---------- Touche « Calculer » ---------- */
+ 
+.calculate {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.95rem;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #3b1a00;
+  background: var(--accent);
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--accent-dark);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+ 
+.calculate:hover {
+  filter: brightness(1.05);
+}
+ 
+ 
+.calculate:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--accent-dark);
+}
+ 
+.calculate:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+ 
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  .screen__result {
+    animation: none;
+  }
+  .key,
+  .calculate {
+    transition: none;
+  }
+}
+ 
+@media (max-width: 380px) {
+  .calculator {
+    margin: 1rem;
+    padding: 1rem;
+  }
+  .keys {
+    gap: 0.5rem;
+  }
+  .calculator input {
+    font-size: 1.15rem;
+  }
+}
